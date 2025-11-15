@@ -71,16 +71,16 @@ interface PurchaseRequestData {
 }
 
 const procurementMethods = [
-  'e-Catalog - Elektronik katalog resmi',
-  'Tender Terbuka - Open bidding',
+  'e-Catalog - Official electronic catalog',
+  'Open Tender - Open bidding',
   'e-Bidding - Electronic bidding',
-  'Penunjukan Langsung - Direct appointment',
-  'Pengadaan Langsung - Direct procurement',
-  'Tender Terbatas - Limited tender'
+  'Direct Appointment - Direct vendor selection',
+  'Direct Procurement - Direct purchase',
+  'Limited Tender - Limited bidding'
 ];
 
 const units = [
-  'Pcs', 'Unit', 'Set', 'Paket', 'Bulan', 'Tahun', 'Kg', 'Liter', 'Meter', 'Jam'
+  'Pcs', 'Unit', 'Set', 'Package', 'Month', 'Year', 'Kg', 'Liter', 'Meter', 'Hour'
 ];
 
 interface PurchaseRequestFormProps {
@@ -187,9 +187,9 @@ export function PurchaseRequestForm({ onClose, onSubmit, onSaveDraft, initialDat
   };
 
   const formatCurrency = (amount: number) => {
-    return new Intl.NumberFormat('id-ID', {
+    return new Intl.NumberFormat('en-KE', {
       style: 'currency',
-      currency: 'IDR',
+      currency: 'KES',
       minimumFractionDigits: 0,
     }).format(amount);
   };
@@ -265,14 +265,14 @@ export function PurchaseRequestForm({ onClose, onSubmit, onSaveDraft, initialDat
             {/* Basic Information */}
             <div className="grid grid-cols-3 gap-6">
               <div className="space-y-2">
-                <Label>Kode PR</Label>
+                <Label>PR Code</Label>
                 <div className="flex items-center gap-2 p-2 bg-muted rounded-md">
                   <span className="font-mono font-medium">{formData.prCode}</span>
                 </div>
               </div>
-              
+
               <div className="space-y-2">
-                <Label htmlFor="department">Departemen Pengusul *</Label>
+                <Label htmlFor="department">Requesting Department *</Label>
                 <Input
                   id="department"
                   value={formData.department}
@@ -280,17 +280,17 @@ export function PurchaseRequestForm({ onClose, onSubmit, onSaveDraft, initialDat
                   required
                 />
               </div>
-              
+
               <div className="space-y-2">
-                <Label>Pengusul</Label>
+                <Label>Requester</Label>
                 <div className="flex items-center gap-2 p-2 bg-muted rounded-md">
                   <User className="h-4 w-4" />
                   <span>{formData.requester}</span>
                 </div>
               </div>
-              
+
               <div className="space-y-2">
-                <Label htmlFor="requestDate">Tanggal Pengajuan</Label>
+                <Label htmlFor="requestDate">Request Date</Label>
                 <Input
                   id="requestDate"
                   type="date"
@@ -299,9 +299,9 @@ export function PurchaseRequestForm({ onClose, onSubmit, onSaveDraft, initialDat
                   required
                 />
               </div>
-              
+
               <div className="space-y-2">
-                <Label htmlFor="requiredDate">Tanggal Dibutuhkan *</Label>
+                <Label htmlFor="requiredDate">Required Date *</Label>
                 <Input
                   id="requiredDate"
                   type="date"
@@ -310,15 +310,15 @@ export function PurchaseRequestForm({ onClose, onSubmit, onSaveDraft, initialDat
                   required
                 />
               </div>
-              
+
               <div className="space-y-2">
-                <Label>Kategori Pengadaan *</Label>
-                <Select 
-                  value={formData.category} 
+                <Label>Procurement Category *</Label>
+                <Select
+                  value={formData.category}
                   onValueChange={(value) => setFormData(prev => ({ ...prev, category: value }))}
                 >
                   <SelectTrigger>
-                    <SelectValue placeholder="Pilih kategori" />
+                    <SelectValue placeholder="Select category" />
                   </SelectTrigger>
                   <SelectContent>
                     <SelectItem value="direct">Direct Material</SelectItem>
@@ -332,13 +332,13 @@ export function PurchaseRequestForm({ onClose, onSubmit, onSaveDraft, initialDat
 
             {/* Procurement Method */}
             <div className="space-y-2">
-              <Label>Metode Pengadaan *</Label>
-              <Select 
-                value={formData.procurementMethod} 
+              <Label>Procurement Method *</Label>
+              <Select
+                value={formData.procurementMethod}
                 onValueChange={(value) => setFormData(prev => ({ ...prev, procurementMethod: value }))}
               >
                 <SelectTrigger>
-                  <SelectValue placeholder="Pilih metode pengadaan" />
+                  <SelectValue placeholder="Select procurement method" />
                 </SelectTrigger>
                 <SelectContent>
                   {procurementMethods.map((method) => (
@@ -353,22 +353,22 @@ export function PurchaseRequestForm({ onClose, onSubmit, onSaveDraft, initialDat
             {/* Items Table */}
             <div className="space-y-4">
               <div className="flex items-center justify-between">
-                <Label>Rincian Item</Label>
+                <Label>Item Details</Label>
                 <Button type="button" onClick={addItem} size="sm">
                   <Plus className="h-4 w-4 mr-2" />
-                  Tambah Item
+                  Add Item
                 </Button>
               </div>
-              
+
               <Table>
                 <TableHeader>
                   <TableRow>
-                    <TableHead>Nama Item</TableHead>
+                    <TableHead>Item Name</TableHead>
                     <TableHead>Qty</TableHead>
-                    <TableHead>Satuan</TableHead>
-                    <TableHead>Harga Estimasi</TableHead>
+                    <TableHead>Unit</TableHead>
+                    <TableHead>Estimated Price</TableHead>
                     <TableHead>Total</TableHead>
-                    <TableHead>Deskripsi</TableHead>
+                    <TableHead>Description</TableHead>
                     <TableHead width="80">Action</TableHead>
                   </TableRow>
                 </TableHeader>
@@ -379,7 +379,7 @@ export function PurchaseRequestForm({ onClose, onSubmit, onSaveDraft, initialDat
                         <Input
                           value={item.name}
                           onChange={(e) => updateItem(item.id, 'name', e.target.value)}
-                          placeholder="Nama item"
+                          placeholder="Item name"
                           className="min-w-[200px]"
                         />
                       </TableCell>
@@ -393,11 +393,11 @@ export function PurchaseRequestForm({ onClose, onSubmit, onSaveDraft, initialDat
                         />
                       </TableCell>
                       <TableCell>
-                        <Select 
+                        <Select
                           value={item.unit}
                           onValueChange={(value) => updateItem(item.id, 'unit', value)}
                         >
-                          <SelectTrigger className="w-20">
+                          <SelectTrigger className="w-24">
                             <SelectValue />
                           </SelectTrigger>
                           <SelectContent>
@@ -426,7 +426,7 @@ export function PurchaseRequestForm({ onClose, onSubmit, onSaveDraft, initialDat
                         <Input
                           value={item.description}
                           onChange={(e) => updateItem(item.id, 'description', e.target.value)}
-                          placeholder="Spesifikasi"
+                          placeholder="Specification"
                           className="min-w-[150px]"
                         />
                       </TableCell>
@@ -463,13 +463,13 @@ export function PurchaseRequestForm({ onClose, onSubmit, onSaveDraft, initialDat
 
             {/* Business Justification */}
             <div className="space-y-2">
-              <Label htmlFor="businessJustification">Justifikasi Bisnis *</Label>
+              <Label htmlFor="businessJustification">Business Justification *</Label>
               <Textarea
                 id="businessJustification"
                 value={formData.businessJustification}
                 onChange={(e) => setFormData(prev => ({ ...prev, businessJustification: e.target.value }))}
                 rows={3}
-                placeholder="Jelaskan alasan bisnis dan dampak dari pengadaan ini..."
+                placeholder="Explain the business reason and impact of this procurement..."
                 required
               />
             </div>
@@ -534,14 +534,14 @@ export function PurchaseRequestForm({ onClose, onSubmit, onSaveDraft, initialDat
             </div>
             
             <div className="flex gap-3">
-              <Button 
-                type="button" 
+              <Button
+                type="button"
                 variant="outline"
                 onClick={handleSaveDraft}
               >
-                Simpan Draft
+                Save Draft
               </Button>
-              <Button 
+              <Button
                 type="submit"
                 onClick={handleSubmit}
                 disabled={!formData.department || !formData.requiredDate || formData.items.some(item => !item.name)}

@@ -191,21 +191,21 @@ interface ComprehensiveSupplierData {
 }
 
 const businessTypes = [
-  'PT (Perseroan Terbatas)',
-  'CV (Commanditaire Vennootschap)', 
-  'Firma',
-  'UD (Usaha Dagang)',
-  'PD (Perusahaan Daerah)',
-  'Koperasi',
-  'Yayasan',
-  'Perkumpulan'
+  'Ltd (Limited Company)',
+  'Partnership',
+  'Firm',
+  'Sole Proprietor',
+  'Regional Enterprise',
+  'Cooperative',
+  'Foundation',
+  'Association'
 ];
 
 const currencies = [
-  'IDR - Indonesian Rupiah',
+  'KES - Kenyan Shillings',
   'USD - US Dollar',
   'EUR - Euro',
-  'SGD - Singapore Dollar'
+  'GBP - British Pound'
 ];
 
 interface SupplierRegistrationFormProps {
@@ -310,7 +310,7 @@ export function SupplierRegistrationForm({ onClose, onSubmit, initialData }: Sup
                                  formData.agreements.digitalSignature;
         return {
           status: agreementsComplete ? 'valid' : 'warning',
-          message: agreementsComplete ? 'Lengkap' : 'Perlu persetujuan lengkap'
+          message: agreementsComplete ? 'Complete' : 'Full agreement required'
         };
       
       case 'administration':
@@ -318,18 +318,18 @@ export function SupplierRegistrationForm({ onClose, onSubmit, initialData }: Sup
         const adminComplete = adminFields.filter(field => field.length > 0).length;
         return {
           status: adminComplete >= 6 ? 'valid' : adminComplete >= 4 ? 'warning' : 'invalid',
-          message: `${adminComplete}/7 field terisi`
+          message: `${adminComplete}/7 fields filled`
         };
       
       case 'businessLicense':
         const licenseComplete = formData.businessLicense.nib && formData.businessLicense.siup;
         return {
           status: licenseComplete ? 'valid' : 'warning',
-          message: licenseComplete ? 'Lengkap' : 'NIB/SIUP diperlukan'
+          message: licenseComplete ? 'Complete' : 'NIB/SIUP required'
         };
-      
+
       default:
-        return { status: 'empty', message: 'Belum diisi' };
+        return { status: 'empty', message: 'Not filled' };
     }
   };
 
@@ -355,7 +355,7 @@ export function SupplierRegistrationForm({ onClose, onSubmit, initialData }: Sup
   const formSections: FormSection[] = [
     {
       id: 'agreements',
-      title: 'Persetujuan',
+      title: 'Agreements',
       icon: <Shield className="h-4 w-4" />,
       validation: validateSection('agreements'),
       required: true,
@@ -363,7 +363,7 @@ export function SupplierRegistrationForm({ onClose, onSubmit, initialData }: Sup
     },
     {
       id: 'administration',
-      title: 'Administrasi',
+      title: 'Administration',
       icon: <Building2 className="h-4 w-4" />,
       validation: validateSection('administration'),
       required: true,
@@ -371,7 +371,7 @@ export function SupplierRegistrationForm({ onClose, onSubmit, initialData }: Sup
     },
     {
       id: 'businessLicense',
-      title: 'Izin Usaha',
+      title: 'Business License',
       icon: <FileCheck className="h-4 w-4" />,
       validation: validateSection('businessLicense'),
       required: true,
@@ -379,7 +379,7 @@ export function SupplierRegistrationForm({ onClose, onSubmit, initialData }: Sup
     },
     {
       id: 'legal',
-      title: 'Legalitas',
+      title: 'Legal Documents',
       icon: <FileText className="h-4 w-4" />,
       validation: validateSection('legal'),
       required: true,
@@ -387,7 +387,7 @@ export function SupplierRegistrationForm({ onClose, onSubmit, initialData }: Sup
     },
     {
       id: 'financial',
-      title: 'Dokumen Keuangan',
+      title: 'Financial Documents',
       icon: <DollarSign className="h-4 w-4" />,
       validation: validateSection('financial'),
       required: true,
@@ -395,7 +395,7 @@ export function SupplierRegistrationForm({ onClose, onSubmit, initialData }: Sup
     },
     {
       id: 'management',
-      title: 'Pengurus Perusahaan',
+      title: 'Company Management',
       icon: <UserCheck className="h-4 w-4" />,
       validation: validateSection('management'),
       required: true,
@@ -403,7 +403,7 @@ export function SupplierRegistrationForm({ onClose, onSubmit, initialData }: Sup
     },
     {
       id: 'expertPersonnel',
-      title: 'Tenaga Ahli',
+      title: 'Expert Personnel',
       icon: <Users className="h-4 w-4" />,
       validation: validateSection('expertPersonnel'),
       required: false,
@@ -411,7 +411,7 @@ export function SupplierRegistrationForm({ onClose, onSubmit, initialData }: Sup
     },
     {
       id: 'equipment',
-      title: 'Perlengkapan',
+      title: 'Equipment',
       icon: <Wrench className="h-4 w-4" />,
       validation: validateSection('equipment'),
       required: false,
@@ -419,7 +419,7 @@ export function SupplierRegistrationForm({ onClose, onSubmit, initialData }: Sup
     },
     {
       id: 'experience',
-      title: 'Pengalaman',
+      title: 'Experience',
       icon: <Target className="h-4 w-4" />,
       validation: validateSection('experience'),
       required: true,
@@ -427,7 +427,7 @@ export function SupplierRegistrationForm({ onClose, onSubmit, initialData }: Sup
     },
     {
       id: 'others',
-      title: 'Lain-Lain',
+      title: 'Others',
       icon: <Award className="h-4 w-4" />,
       validation: validateSection('others'),
       required: false,
@@ -435,7 +435,7 @@ export function SupplierRegistrationForm({ onClose, onSubmit, initialData }: Sup
     },
     {
       id: 'bankDetails',
-      title: 'Bank Detail',
+      title: 'Bank Details',
       icon: <CreditCard className="h-4 w-4" />,
       validation: validateSection('bankDetails'),
       required: true,
@@ -443,7 +443,7 @@ export function SupplierRegistrationForm({ onClose, onSubmit, initialData }: Sup
     },
     {
       id: 'verification',
-      title: 'Verifikasi',
+      title: 'Verification',
       icon: <CheckCircle className="h-4 w-4" />,
       validation: validateSection('verification'),
       required: false,
@@ -500,10 +500,10 @@ export function SupplierRegistrationForm({ onClose, onSubmit, initialData }: Sup
             <div>
               <CardTitle className="flex items-center gap-2">
                 <Building2 className="h-5 w-5" />
-                Formulir Registrasi & Profil Supplier/Vendor Komprehensif
+                Comprehensive Supplier/Vendor Registration & Profile Form
               </CardTitle>
               <CardDescription>
-                Lengkapi semua informasi untuk proses verifikasi dan approval supplier
+                Complete all information for supplier verification and approval process
               </CardDescription>
             </div>
             <Button variant="outline" onClick={onClose}>
@@ -514,7 +514,7 @@ export function SupplierRegistrationForm({ onClose, onSubmit, initialData }: Sup
           {/* Overall Progress */}
           <div className="space-y-2">
             <div className="flex items-center justify-between">
-              <span className="text-sm">Kelengkapan Data</span>
+              <span className="text-sm">Data Completion</span>
               <span className="text-sm font-medium">{Math.round(overallCompletion)}%</span>
             </div>
             <Progress value={overallCompletion} className="h-2" />
@@ -561,15 +561,15 @@ export function SupplierRegistrationForm({ onClose, onSubmit, initialData }: Sup
                   <div className="space-y-6">
                     <div className="flex items-center gap-2 mb-4">
                       <Shield className="h-5 w-5" />
-                      <h3 className="text-lg font-medium">Persetujuan</h3>
+                      <h3 className="text-lg font-medium">Agreements</h3>
                     </div>
-                    
+
                     <div className="space-y-4">
                       <div className="flex items-center space-x-2">
                         <Checkbox
                           id="regulationCompliance"
                           checked={formData.agreements.regulationCompliance}
-                          onCheckedChange={(checked) => 
+                          onCheckedChange={(checked) =>
                             setFormData(prev => ({
                               ...prev,
                               agreements: { ...prev.agreements, regulationCompliance: checked as boolean }
@@ -577,15 +577,15 @@ export function SupplierRegistrationForm({ onClose, onSubmit, initialData }: Sup
                           }
                         />
                         <Label htmlFor="regulationCompliance" className="text-sm">
-                          Saya menyatakan kesediaan untuk tunduk pada seluruh peraturan dan ketentuan yang berlaku dalam proses pengadaan
+                          I declare my willingness to comply with all regulations and terms applicable in the procurement process
                         </Label>
                       </div>
-                      
+
                       <div className="flex items-center space-x-2">
                         <Checkbox
                           id="dataAccuracy"
                           checked={formData.agreements.dataAccuracy}
-                          onCheckedChange={(checked) => 
+                          onCheckedChange={(checked) =>
                             setFormData(prev => ({
                               ...prev,
                               agreements: { ...prev.agreements, dataAccuracy: checked as boolean }
@@ -593,12 +593,12 @@ export function SupplierRegistrationForm({ onClose, onSubmit, initialData }: Sup
                           }
                         />
                         <Label htmlFor="dataAccuracy" className="text-sm">
-                          Saya menyatakan bahwa semua data dan informasi yang disampaikan adalah benar dan akurat
+                          I declare that all data and information provided are true and accurate
                         </Label>
                       </div>
-                      
+
                       <div className="space-y-2">
-                        <Label htmlFor="digitalSignature">Tanda Tangan Digital *</Label>
+                        <Label htmlFor="digitalSignature">Digital Signature *</Label>
                         <Input
                           id="digitalSignature"
                           value={formData.agreements.digitalSignature}
@@ -606,12 +606,12 @@ export function SupplierRegistrationForm({ onClose, onSubmit, initialData }: Sup
                             ...prev,
                             agreements: { ...prev.agreements, digitalSignature: e.target.value }
                           }))}
-                          placeholder="Ketik nama lengkap sebagai tanda tangan digital"
+                          placeholder="Type full name as digital signature"
                         />
                       </div>
-                      
+
                       <div className="space-y-2">
-                        <Label htmlFor="signatureDate">Tanggal Persetujuan</Label>
+                        <Label htmlFor="signatureDate">Agreement Date</Label>
                         <Input
                           id="signatureDate"
                           type="date"
@@ -631,12 +631,12 @@ export function SupplierRegistrationForm({ onClose, onSubmit, initialData }: Sup
                   <div className="space-y-6">
                     <div className="flex items-center gap-2 mb-4">
                       <Building2 className="h-5 w-5" />
-                      <h3 className="text-lg font-medium">Administrasi</h3>
+                      <h3 className="text-lg font-medium">Administration</h3>
                     </div>
-                    
+
                     <div className="grid grid-cols-2 gap-6">
                       <div className="space-y-2">
-                        <Label htmlFor="companyName">Nama Perusahaan *</Label>
+                        <Label htmlFor="companyName">Company Name *</Label>
                         <Input
                           id="companyName"
                           value={formData.administration.companyName}
@@ -647,9 +647,9 @@ export function SupplierRegistrationForm({ onClose, onSubmit, initialData }: Sup
                           required
                         />
                       </div>
-                      
+
                       <div className="space-y-2">
-                        <Label htmlFor="npwp">NPWP / TIN *</Label>
+                        <Label htmlFor="npwp">Tax ID Number (TIN) *</Label>
                         <Input
                           id="npwp"
                           value={formData.administration.npwp}
@@ -660,18 +660,18 @@ export function SupplierRegistrationForm({ onClose, onSubmit, initialData }: Sup
                           required
                         />
                       </div>
-                      
+
                       <div className="space-y-2">
-                        <Label>Bentuk Usaha *</Label>
-                        <Select 
-                          value={formData.administration.businessType} 
+                        <Label>Business Type *</Label>
+                        <Select
+                          value={formData.administration.businessType}
                           onValueChange={(value) => setFormData(prev => ({
                             ...prev,
                             administration: { ...prev.administration, businessType: value }
                           }))}
                         >
                           <SelectTrigger>
-                            <SelectValue placeholder="Pilih bentuk usaha" />
+                            <SelectValue placeholder="Select business type" />
                           </SelectTrigger>
                           <SelectContent>
                             {businessTypes.map((type) => (
@@ -682,9 +682,9 @@ export function SupplierRegistrationForm({ onClose, onSubmit, initialData }: Sup
                           </SelectContent>
                         </Select>
                       </div>
-                      
+
                       <div className="space-y-2">
-                        <Label htmlFor="contactNumber">Nomor Kontak *</Label>
+                        <Label htmlFor="contactNumber">Contact Number *</Label>
                         <Input
                           id="contactNumber"
                           value={formData.administration.contactNumber}
@@ -695,7 +695,7 @@ export function SupplierRegistrationForm({ onClose, onSubmit, initialData }: Sup
                           required
                         />
                       </div>
-                      
+
                       <div className="space-y-2">
                         <Label htmlFor="email">Email *</Label>
                         <Input
@@ -709,7 +709,7 @@ export function SupplierRegistrationForm({ onClose, onSubmit, initialData }: Sup
                           required
                         />
                       </div>
-                      
+
                       <div className="space-y-2">
                         <Label htmlFor="website">Website</Label>
                         <Input
@@ -723,9 +723,9 @@ export function SupplierRegistrationForm({ onClose, onSubmit, initialData }: Sup
                         />
                       </div>
                     </div>
-                    
+
                     <div className="space-y-2">
-                      <Label htmlFor="address">Alamat Kantor Pusat *</Label>
+                      <Label htmlFor="address">Head Office Address *</Label>
                       <Textarea
                         id="address"
                         value={formData.administration.headOfficeAddress}
@@ -746,20 +746,20 @@ export function SupplierRegistrationForm({ onClose, onSubmit, initialData }: Sup
                     <div className="flex items-center justify-between mb-4">
                       <div className="flex items-center gap-2">
                         <UserCheck className="h-5 w-5" />
-                        <h3 className="text-lg font-medium">Pengurus Perusahaan</h3>
+                        <h3 className="text-lg font-medium">Company Management</h3>
                       </div>
                       <Button type="button" onClick={addDirector} size="sm">
                         <Plus className="h-4 w-4 mr-2" />
-                        Tambah Pengurus
+                        Add Director
                       </Button>
                     </div>
-                    
+
                     <div className="space-y-6">
                       {formData.management.directors.map((director, index) => (
                         <Card key={index}>
                           <CardHeader className="pb-3">
                             <div className="flex items-center justify-between">
-                              <CardTitle className="text-base">Pengurus {index + 1}</CardTitle>
+                              <CardTitle className="text-base">Director {index + 1}</CardTitle>
                               {formData.management.directors.length > 1 && (
                                 <Button
                                   type="button"
@@ -767,7 +767,7 @@ export function SupplierRegistrationForm({ onClose, onSubmit, initialData }: Sup
                                   size="sm"
                                   onClick={() => removeDirector(index)}
                                 >
-                                  Hapus
+                                  Remove
                                 </Button>
                               )}
                             </div>
@@ -775,7 +775,7 @@ export function SupplierRegistrationForm({ onClose, onSubmit, initialData }: Sup
                           <CardContent className="space-y-4">
                             <div className="grid grid-cols-2 gap-4">
                               <div className="space-y-2">
-                                <Label>Nama Direktur/Pengurus *</Label>
+                                <Label>Director/Officer Name *</Label>
                                 <Input
                                   value={director.name}
                                   onChange={(e) => {
@@ -789,9 +789,9 @@ export function SupplierRegistrationForm({ onClose, onSubmit, initialData }: Sup
                                   required
                                 />
                               </div>
-                              
+
                               <div className="space-y-2">
-                                <Label>Jabatan *</Label>
+                                <Label>Position *</Label>
                                 <Input
                                   value={director.position}
                                   onChange={(e) => {
@@ -805,9 +805,9 @@ export function SupplierRegistrationForm({ onClose, onSubmit, initialData }: Sup
                                   required
                                 />
                               </div>
-                              
+
                               <div className="space-y-2">
-                                <Label>Nomor KTP *</Label>
+                                <Label>ID Number *</Label>
                                 <Input
                                   value={director.idNumber}
                                   onChange={(e) => {
@@ -821,9 +821,9 @@ export function SupplierRegistrationForm({ onClose, onSubmit, initialData }: Sup
                                   required
                                 />
                               </div>
-                              
+
                               <div className="space-y-2">
-                                <Label>NPWP Personal *</Label>
+                                <Label>Personal Tax ID *</Label>
                                 <Input
                                   value={director.personalNpwp}
                                   onChange={(e) => {
@@ -837,9 +837,9 @@ export function SupplierRegistrationForm({ onClose, onSubmit, initialData }: Sup
                                   required
                                 />
                               </div>
-                              
+
                               <div className="space-y-2">
-                                <Label>Tanggal SK Pengangkatan</Label>
+                                <Label>Appointment Date</Label>
                                 <Input
                                   type="date"
                                   value={director.appointmentDate}
@@ -853,13 +853,13 @@ export function SupplierRegistrationForm({ onClose, onSubmit, initialData }: Sup
                                   }}
                                 />
                               </div>
-                              
+
                               <div className="space-y-2">
-                                <Label>Upload SK Pengangkatan</Label>
+                                <Label>Upload Appointment Letter</Label>
                                 <div className="border-2 border-dashed border-border rounded-lg p-3 text-center">
                                   <Upload className="h-6 w-6 mx-auto mb-1 text-muted-foreground" />
                                   <p className="text-xs text-muted-foreground">
-                                    Upload SK Pengangkatan
+                                    Upload Appointment Letter
                                   </p>
                                 </div>
                               </div>
@@ -878,7 +878,7 @@ export function SupplierRegistrationForm({ onClose, onSubmit, initialData }: Sup
                       <Package className="h-12 w-12 mx-auto text-muted-foreground mb-4" />
                       <h3 className="text-lg font-medium mb-2">Section: {formSections.find(s => s.id === activeSection)?.title}</h3>
                       <p className="text-muted-foreground">
-                        Form section akan diimplementasikan dengan struktur yang sesuai
+                        Form section will be implemented with appropriate structure
                       </p>
                     </div>
                   </div>
@@ -889,14 +889,14 @@ export function SupplierRegistrationForm({ onClose, onSubmit, initialData }: Sup
               <div className="border-t p-6">
                 <div className="flex justify-between">
                   <Button type="button" variant="outline" onClick={onClose}>
-                    Batal
+                    Cancel
                   </Button>
                   <div className="flex gap-3">
                     <Button type="button" variant="outline">
-                      Simpan Draft
+                      Save Draft
                     </Button>
                     <Button type="submit">
-                      Submit untuk Verifikasi
+                      Submit for Verification
                     </Button>
                   </div>
                 </div>

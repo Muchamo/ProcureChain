@@ -129,9 +129,9 @@ export function PrePurchaseRequestForm({ onClose, onSubmit, onSaveDraft }: PrePu
   };
 
   const formatCurrency = (amount: number) => {
-    return new Intl.NumberFormat('id-ID', {
+    return new Intl.NumberFormat('en-KE', {
       style: 'currency',
-      currency: 'IDR',
+      currency: 'KES',
       minimumFractionDigits: 0,
     }).format(amount);
   };
@@ -164,23 +164,23 @@ export function PrePurchaseRequestForm({ onClose, onSubmit, onSaveDraft }: PrePu
           <div className="space-y-6">
             <div className="flex items-center gap-2 mb-4">
               <FileText className="h-5 w-5" />
-              <h3 className="text-lg font-medium">Informasi Dasar Kebutuhan</h3>
+              <h3 className="text-lg font-medium">Basic Need Information</h3>
             </div>
-            
+
             <div className="grid grid-cols-2 gap-6">
               <div className="space-y-2">
-                <Label htmlFor="requestName">Nama Kebutuhan / Proyek *</Label>
+                <Label htmlFor="requestName">Need / Project Name *</Label>
                 <Input
                   id="requestName"
                   value={formData.requestName}
                   onChange={(e) => setFormData(prev => ({ ...prev, requestName: e.target.value }))}
-                  placeholder="Contoh: Laptop untuk tim development Q2 2024"
+                  placeholder="Example: Laptops for development team Q2 2024"
                   required
                 />
               </div>
-              
+
               <div className="space-y-2">
-                <Label htmlFor="department">Departemen Pengusul</Label>
+                <Label htmlFor="department">Requesting Department</Label>
                 <Input
                   id="department"
                   value={formData.department}
@@ -188,15 +188,15 @@ export function PrePurchaseRequestForm({ onClose, onSubmit, onSaveDraft }: PrePu
                   placeholder="IT Department"
                 />
               </div>
-              
+
               <div className="space-y-2">
-                <Label>Kategori Barang/Jasa *</Label>
-                <Select 
-                  value={formData.category} 
+                <Label>Goods/Services Category *</Label>
+                <Select
+                  value={formData.category}
                   onValueChange={(value) => setFormData(prev => ({ ...prev, category: value }))}
                 >
                   <SelectTrigger>
-                    <SelectValue placeholder="Pilih kategori" />
+                    <SelectValue placeholder="Select category" />
                   </SelectTrigger>
                   <SelectContent>
                     {categories.map((category) => (
@@ -207,19 +207,19 @@ export function PrePurchaseRequestForm({ onClose, onSubmit, onSaveDraft }: PrePu
                   </SelectContent>
                 </Select>
               </div>
-              
+
               <div className="space-y-2">
-                <Label>Tingkat Urgensi *</Label>
-                <Select 
-                  value={formData.urgency} 
+                <Label>Urgency Level *</Label>
+                <Select
+                  value={formData.urgency}
                   onValueChange={(value) => setFormData(prev => ({ ...prev, urgency: value as any }))}
                 >
                   <SelectTrigger>
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="normal">Normal - Standar procurement timeline</SelectItem>
-                    <SelectItem value="urgent">Urgent - Diperlukan segera</SelectItem>
+                    <SelectItem value="normal">Normal - Standard procurement timeline</SelectItem>
+                    <SelectItem value="urgent">Urgent - Needed immediately</SelectItem>
                     <SelectItem value="critical">Critical - Emergency procurement</SelectItem>
                   </SelectContent>
                 </Select>
@@ -234,17 +234,17 @@ export function PrePurchaseRequestForm({ onClose, onSubmit, onSaveDraft }: PrePu
                   </Badge>
                 )}
               </div>
-              
+
               <div className="space-y-2">
-                <Label htmlFor="requester">Nama Pengusul</Label>
+                <Label htmlFor="requester">Requester Name</Label>
                 <div className="flex items-center gap-2 p-2 bg-muted rounded-md">
                   <User className="h-4 w-4" />
                   <span>{formData.requester}</span>
                 </div>
               </div>
-              
+
               <div className="space-y-2">
-                <Label htmlFor="requestDate">Tanggal Pengajuan</Label>
+                <Label htmlFor="requestDate">Request Date</Label>
                 <Input
                   id="requestDate"
                   type="date"
